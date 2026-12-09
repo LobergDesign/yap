@@ -7,35 +7,6 @@ if (error.value) {
     fatal: true,
   });
 }
-// const cards = [
-//   {
-//     type: 'codepen',
-//     title: 'Design and analyze',
-//     description:
-//       'Lorem ipsum dolor sit amet. Vel maiores voluptates et vero consequatur.',
-//     linkHref: '/about',
-//   },
-//   {
-//     type: 'settings',
-//     title: 'Development',
-//     description:
-//       'Lorem ipsum dolor sit amet. Vel maiores voluptates et vero consequatur.',
-//     linkHref: '/about',
-//   },
-//   {
-//     type: 'sun',
-//     title: 'quality assurance',
-//     description:
-//       'Lorem ipsum dolor sit amet. Vel maiores voluptates et vero consequatur.',
-//     linkHref: '/about',
-//   },
-//   {
-//     type: 'codepen',
-//     title: 'Launch it',
-//     description:
-//       'Lorem ipsum dolor sit amet. Vel maiores voluptates et vero consequatur.',
-//     linkHref: '/about',
-//   },
 // ];
 </script>
 
@@ -54,6 +25,7 @@ if (error.value) {
             </h2>
           </div>
         </div>
+        <UiButton text="More about me" />
         <SideBySide
           v-if="data.frontpage.introContent"
           :data="data.frontpage.introContent"

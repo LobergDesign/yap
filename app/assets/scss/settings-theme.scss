@@ -1,14 +1,15 @@
 // Default Theme
+// Sass only resolves variables inside custom properties when interpolated
 :root[data-theme='default'][data-mode='dark'] {
-  --primary: $brand-light;
-  --secondary: $brand-dark;
-  --accent: $brand-accent;
+  --primary: #{$brand-dark};
+  --secondary: #{$brand-light};
+  --accent: #{$brand-accent};
 }
 
 :root[data-theme='default'][data-mode='light'] {
-  --primary: $brand-dark;
-  --secondary: $brand-light;
-  --accent: $brand-accent;
+  --primary: #{$brand-light};
+  --secondary: #{$brand-dark};
+  --accent: #{$brand-accent};
 }
 
 // theme-1
