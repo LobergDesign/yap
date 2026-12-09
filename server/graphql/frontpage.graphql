@@ -1,5 +1,6 @@
 #import "./fragments/HeroSection.graphql"
 #import "./fragments/ContentSideBySide.graphql"
+#import "./fragments/ProjectListItem.graphql"
 
 query GetFrontpage($id: ID) {
   frontpage(where: { id: $id }) {
@@ -23,7 +24,7 @@ query GetFrontpage($id: ID) {
     }
     selectedProjectsTitle
     projects {
-      slug
+      ...ProjectListItemFragment
     }
   }
 }

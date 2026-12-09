@@ -1,0 +1,8 @@
+fragment ProjectListItemFragment on Project {
+  id
+  title
+  slug
+  createdAt
+  projectCaseType
+  executionArea
+}

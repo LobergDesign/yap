@@ -11,25 +11,19 @@ if (error.value) {
 </script>
 
 <template>
-  <main v-if="data?.frontpage">
-    <Hero
-      v-if="data.frontpage.heroSection"
-      :hero="data.frontpage.heroSection"
-    />
+  <main v-if="data">
+    <Hero v-if="data.heroSection" :hero="data.heroSection" />
     <div class="grid-w spacing-tb">
       <section class="spacing-tb">
         <div class="grid-r">
           <div class="grid-c-8 grid-c-sm-6 grid-c-md-4">
-            <h2 v-if="data.frontpage.introTitle">
-              {{ data.frontpage.introTitle }}
+            <h2 v-if="data.introTitle">
+              {{ data.introTitle }}
             </h2>
           </div>
         </div>
         <UiButton text="More about me" />
-        <SideBySide
-          v-if="data.frontpage.introContent"
-          :data="data.frontpage.introContent"
-        />
+        <SideBySide v-if="data.introContent" :data="data.introContent" />
         <!-- <ThinkingOrb />
         <Orb2 />
         <Orb3 />
@@ -54,28 +48,28 @@ if (error.value) {
       </div> -->
       <section class="grid-r">
         <LazySpotlight
-          v-if="data.frontpage.spotlight"
+          v-if="data.spotlight"
           class="spacing-tb"
-          :title="data.frontpage.spotlight.title"
-          :sub-header="data.frontpage.spotlight.subHeader"
-          :link-href="data.frontpage.spotlight.slug"
-          :image="data.frontpage.spotlight.image"
+          :title="data.spotlight.title"
+          :sub-header="data.spotlight.subHeader"
+          :link-href="data.spotlight.slug"
+          :image="data.spotlight.image"
         />
       </section>
       <section class="grid-r">
         <LazySelectedProjects
-          v-if="data.frontpage.projects?.length"
+          v-if="data.projects.length"
           class="spacing-tb"
-          :title="data.frontpage.selectedProjectsTitle"
-          :slug-list="data.frontpage.projects"
+          :title="data.selectedProjectsTitle"
+          :projects="data.projects"
         />
       </section>
     </div>
-    <!-- <ClientOnly>
+    <ClientOnly>
       <LazyWidgetHandler
-        v-if="data.frontpage.project?.slug"
-        :project-slug="data.frontpage.project?.slug"
+        v-if="data.project?.slug"
+        :project-slug="data.project?.slug"
       />
-    </ClientOnly> -->
+    </ClientOnly>
   </main>
 </template>

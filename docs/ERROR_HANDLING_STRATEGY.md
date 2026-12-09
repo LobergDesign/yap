@@ -13,13 +13,15 @@ Hygraph fails
 
 ## 1. Server: `hygraphQuery`
 
-| Cause                                              | Status |
-| -------------------------------------------------- | ------ |
-| Hygraph unreachable or timeout (10s)               | 503    |
-| Hygraph returned GraphQL errors                    | 500    |
-| Unknown slug (`server/api/projects/[slug].get.ts`) | 404    |
+| Cause                                                                   | Status |
+| ----------------------------------------------------------------------- | ------ |
+| Hygraph unreachable, timed out (10s) or answered non-2xx, after 1 retry | 503    |
+| Hygraph returned GraphQL errors                                         | 500    |
+| Frontpage entry missing (`server/api/frontpage.get.ts`)                 | 404    |
+| Unknown slug (`server/api/projects/[slug].get.ts`)                      | 404    |
 
-- Details are logged server-side with a tag: `[Hygraph request failed]`, `[Hygraph GraphQL error]`.
+- One retry (after 500ms) covers network errors, timeouts and 408/409/425/429/500/502/503/504 answers. Other 4xx answers, like a bad token, aren't retried.
+- Details are logged server-side with a tag: `[Hygraph request failed]` (with Hygraph's response body), `[Hygraph GraphQL error]`.
 - The client only gets the status and a generic text. GraphQL error details are never forwarded.
 
 ## 2. Caller decides
@@ -49,3 +51,4 @@ if (error.value) {
 ## Gotchas
 
 - A fatal error replaces the whole page. Don't throw one for something optional like a failed weather widget.
+- A page that renders without its data still answers 200, and ISR caches it for 2 hours. That's why a route throws a 404 on `null` instead of returning it.

@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import type { GetProjectsQuery } from '#shared/types/generated/graphql';
-type Project = NonNullable<GetProjectsQuery['projects'][number]>;
+import type { ProjectListItemFragmentFragment } from '#shared/types/generated/graphql';
 defineProps<{
-  project: Project;
+  project: ProjectListItemFragmentFragment;
 }>();
 </script>
 <template>

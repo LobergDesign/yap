@@ -1,10 +1,7 @@
+#import "./fragments/ProjectListItem.graphql"
+
 query GetProjects {
   projects {
-    id
-    title
-    slug
-    createdAt
-    projectCaseType
-    executionArea
+    ...ProjectListItemFragment
   }
 }

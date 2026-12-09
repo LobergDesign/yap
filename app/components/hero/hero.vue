@@ -9,14 +9,13 @@ const themeColors = useThemeColors();
 // Primary twice so the base color dominates and the text on top stays readable
 const gradientColors = computed(() => {
   const c = themeColors.value;
-  return c ? [c.primary, c.accent, c.primary, c.secondary] : undefined;
+  return [c.primary, c.accent, c.primary, c.accent];
 });
 </script>
 <template>
   <div class="hero place-c-c">
     <div>
       <LazyMeshGradient
-        v-if="gradientColors"
         :colors="gradientColors"
         :speed="0.5"
         :grain-overlay="0.1"

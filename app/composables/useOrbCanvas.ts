@@ -11,19 +11,13 @@ export const useOrbCanvas = (
   color: () => OrbColor,
 ) => {
   const canvasRef = useTemplateRef<HTMLCanvasElement>('canvas');
-  const { theme, mode } = useSettings();
+  const { mode } = useSettings();
+  const themeColors = useThemeColors();
   const reducedMotion = usePreferredReducedMotion();
   const dpr = import.meta.client ? Math.min(2, devicePixelRatio || 1) : 1;
 
-  // Canvas can't read CSS vars, so the theme color is resolved to RGB here
   const tint = computed(() => {
-    // theme and mode are read so the color re-resolves when the user switches them
-    if (!theme.value || !mode.value) return;
-    const rgb = hexToRgb(
-      getComputedStyle(document.documentElement)
-        .getPropertyValue(`--${color()}`)
-        .trim(),
-    );
+    const rgb = hexToRgb(themeColors.value[color()]);
     if (!rgb) return;
     const [r = 0, g = 0, b = 0] = rgb.split(',').map(Number);
     return { r, g, b };

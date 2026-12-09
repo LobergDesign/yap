@@ -1,30 +1,15 @@
 <script lang="ts" setup>
-import type { WeatherIcon } from '~/types/shared/weather';
-const { data, pending, refresh } = await useWeather();
+const { data, status } = useWeather();
 const setNowTime = ref(Date.now());
 let timeInterval: NodeJS.Timeout | null = null;
-let weatherUpdateInterval: NodeJS.Timeout | null = null;
 
 onMounted(() => {
   timeInterval = setInterval(() => {
     setNowTime.value = Date.now();
   }, 30 * 1000);
-
-  weatherUpdateInterval = setInterval(refresh, 5 * 60 * 1000);
 });
 onUnmounted(() => {
   if (timeInterval) clearInterval(timeInterval);
-  if (weatherUpdateInterval) clearInterval(weatherUpdateInterval);
-});
-
-const setIcon = computed<WeatherIcon>(() => {
-  if (!data.value?.current_weather) return 'partly-cloudy-day';
-
-  const { weathercode, is_day } = data.value.current_weather;
-  const iconSet = WEATHER_CODE_MAP[weathercode];
-
-  if (!iconSet) return 'partly-cloudy-day';
-  return is_day === 1 ? iconSet.day : iconSet.night;
 });
 </script>
 
@@ -39,12 +24,12 @@ const setIcon = computed<WeatherIcon>(() => {
         minute="2-digit"
       />
       <div class="justify-center">
-        <p v-if="pending">Getting weather report...</p>
         <nuxt-icon
-          v-else
+          v-if="data"
           class="city-info__weather"
-          :name="`weather/${setIcon}`"
+          :name="`weather/${data.icon}`"
         />
+        <p v-else-if="status === 'pending'">Getting weather report...</p>
       </div>
     </div>
   </Widget>

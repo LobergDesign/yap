@@ -12,7 +12,7 @@ if (error.value) {
   <main>
     <h1>Projects</h1>
     <ul>
-      <li v-for="value in data?.projects" :key="value.slug">
+      <li v-for="value in data" :key="value.slug">
         <NuxtLink
           :to="{ name: RouteName.PROJECT, params: { slug: value.slug } }"
         >

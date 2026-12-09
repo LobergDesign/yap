@@ -6,17 +6,14 @@ const { data } = await useProject(slug);
 </script>
 
 <template>
-  <Widget :title="data?.project?.title">
+  <Widget :title="data?.title">
     <NuxtLink
-      v-if="data?.project"
+      v-if="data"
       class="widget__body"
-      :to="{ name: RouteName.PROJECT, params: { slug: data.project.slug } }"
+      :to="{ name: RouteName.PROJECT, params: { slug: data.slug } }"
     >
-      <UiTypeIcon
-        v-if="data.project.projectCaseType"
-        :type="data.project.projectCaseType"
-      />
-      <p v-if="data.project.subHeader">{{ data.project.subHeader }}</p>
+      <UiTypeIcon v-if="data.projectCaseType" :type="data.projectCaseType" />
+      <p v-if="data.subHeader">{{ data.subHeader }}</p>
     </NuxtLink>
   </Widget>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { font, theme, mode, fonts, themes, applySettings, loadSettings } =
+const { font, theme, mode, fonts, themes, saveSettings, loadSettings } =
   useSettings();
 const isOpen = ref(false);
 
@@ -9,7 +9,7 @@ const modes = [
 ];
 
 onMounted(() => loadSettings());
-watch([font, theme, mode], () => applySettings());
+watch([font, theme, mode], () => saveSettings());
 </script>
 
 <template>
@@ -94,7 +94,7 @@ watch([font, theme, mode], () => applySettings());
   left: 2rem;
   width: 20rem;
   padding: 1.2rem;
-  background: rgba(var(--primary), 0.85);
+  background: color-mix(in oklab, var(--primary) 85%, transparent);
   backdrop-filter: blur(20px);
   border-radius: 1rem;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);

@@ -2,13 +2,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-09-11',
   devtools: { enabled: true },
   runtimeConfig: {
-    graphqlHost: process.env.GQL_HOST,
-    graphqlToken: process.env.GQL_TOKEN,
+    // Empty on purpose: values set here are written into the server build. Set NUXT_GRAPHQL_HOST / NUXT_GRAPHQL_TOKEN instead.
+    graphqlHost: '',
+    graphqlToken: '',
   },
   nitro: {
     preset: process.env.NITRO_PRESET ?? 'vercel',
-    // graphql 17's conditional exports confuse file tracing: only .mjs gets copied, but Vercel's Node resolves index.js
-    externals: { inline: ['graphql'] },
     future: {
       nativeSWR: true,
     },

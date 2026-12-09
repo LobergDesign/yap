@@ -1,34 +1,11 @@
-$brand-dark: #121212;
-$brand-light: #eaeaea;
-// $brand-accent: #c9d6e2;
-$brand-accent: #5b724f;
-
 $border-radius: clamp(8px, 2vw, 20px);
 $border-opacity: 0.2;
 
-$light-theme-colors: (
-  'primary': $brand-light,
-  'secondary': $brand-dark,
-  'accent': $brand-accent,
-);
-
-$dark-theme-colors: (
-  'primary': $brand-dark,
-  'secondary': $brand-light,
-  'accent': $brand-accent,
-);
-
+// Values live in app/utils/themes.ts and are set at runtime, so SCSS only references the vars
 @function theme-color($key) {
   @return var(--#{$key});
 }
-$default-theme: $dark-theme-colors;
 
-:root {
-  --main-font: 'ZT Nature Variable', sans-serif;
-  @each $name, $color in $default-theme {
-    --#{$name}: #{$color};
-  }
-}
 // transition variable
 $transition--cubic: cubic-bezier(0.4, 0, 0.1, 1);
 $transition: 0.4s $transition--cubic;

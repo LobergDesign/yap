@@ -5,9 +5,9 @@ dotenvConfig();
 
 const config: CodegenConfig = {
   schema: {
-    [process.env.GQL_HOST!]: {
+    [process.env.NUXT_GRAPHQL_HOST!]: {
       headers: {
-        Authorization: `Bearer ${process.env.GQL_TOKEN}`,
+        Authorization: `Bearer ${process.env.NUXT_GRAPHQL_TOKEN}`,
       },
     },
   },
@@ -20,6 +20,9 @@ const config: CodegenConfig = {
       // error on duplicate identifiers) and dump the entire Hygraph schema.
       plugins: ['typescript-operations', 'typed-document-node'],
       config: {
+        // Documents are emitted as query strings, so the server never needs
+        // the `graphql` runtime to print an AST before sending it.
+        documentMode: 'string',
         skipTypename: false,
         useTypeImports: true,
         scalars: {
