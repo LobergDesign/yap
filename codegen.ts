@@ -1,7 +1,4 @@
 import type { CodegenConfig } from '@graphql-codegen/cli';
-import { config as dotenvConfig } from 'dotenv';
-
-dotenvConfig();
 
 const config: CodegenConfig = {
   schema: {
