@@ -6,7 +6,7 @@ let timeInterval: NodeJS.Timeout | null = null;
 onMounted(() => {
   timeInterval = setInterval(() => {
     setNowTime.value = Date.now();
-  }, 30 * 1000);
+  }, 1000);
 });
 onUnmounted(() => {
   if (timeInterval) clearInterval(timeInterval);
@@ -15,15 +15,8 @@ onUnmounted(() => {
 
 <template>
   <Widget title="Copenhagen">
-    <div class="city-info">
-      <NuxtTime
-        :datetime="setNowTime"
-        locale="da-DK"
-        time-zone="Europe/Copenhagen"
-        hour="2-digit"
-        minute="2-digit"
-      />
-      <div class="justify-center">
+    <div class="city-info flex-vertical-center">
+      <div>
         <nuxt-icon
           v-if="data"
           class="city-info__weather"
@@ -31,20 +24,39 @@ onUnmounted(() => {
         />
         <p v-else-if="status === 'pending'">Getting weather report...</p>
       </div>
+      <div class="city-info__time">
+        <h4>Copenhagen</h4>
+        <NuxtTime
+          :datetime="setNowTime"
+          locale="da-DK"
+          time-zone="Europe/Copenhagen"
+          time-zone-name="short"
+          hour="2-digit"
+          minute="2-digit"
+          second="2-digit"
+        />
+      </div>
     </div>
   </Widget>
 </template>
 
 <style lang="scss" scoped>
+$size: clamp(4rem, 4vw, 5rem);
 .city-info {
-  time {
-    font-size: 10px;
-    opacity: 0.5;
-    margin-bottom: 5px;
+  display: flex;
+  &__time {
+    margin-left: 2rem;
+
+    time {
+      font-size: 10px;
+      opacity: 0.6;
+      margin-bottom: 5px;
+    }
   }
+
   ::v-deep(.city-info__weather) svg {
-    height: clamp(8rem, 8vw, 10rem);
-    width: clamp(8rem, 8vw, 10rem);
+    height: $size;
+    width: $size;
   }
 }
 </style>

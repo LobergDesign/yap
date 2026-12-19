@@ -19,7 +19,7 @@ const stackElements = () => {
       // stack each element above the previous ones
       let y = 0;
       for (const el of targets.slice(0, i)) {
-        y -= el.clientHeight + gap;
+        y = el.clientHeight + gap;
       }
       return y;
     },
@@ -45,7 +45,7 @@ const remove = (e: MouseEvent) => {
   ctx?.add(() =>
     gsap.to(el, {
       duration: 0.4,
-      y: '+=60',
+      y: '-=40',
       opacity: 0,
       autoAlpha: 0,
       ease: 'power3.in',
@@ -60,19 +60,14 @@ const remove = (e: MouseEvent) => {
 
 <template>
   <div ref="root">
-    <WidgetProject
-      v-if="projectSlug"
-      class="widget-box"
-      :slug="projectSlug"
-      @click="remove"
-    />
     <WidgetCityInfo class="widget-box" @click="remove" />
+    <!-- <WidgetWeather class="widget-box" @click="remove" /> -->
   </div>
 </template>
 <style lang="scss" scoped>
 .widget-box {
   opacity: 0;
-  transform: translateY(120px);
+  transform: translateY(-120px);
   will-change: transform, opacity;
 }
 </style>

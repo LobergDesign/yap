@@ -30,7 +30,7 @@ if (error.value) {
         <Orb4 /> -->
         <!-- Connecting -->
         <!-- <UiLink text="More about me" :href="RouteName.FRONTPAGE" /> -->
-        <UiLinkNew text="More about me" :to="{ name: RouteName.ABOUT }" />
+        <ui-link-new text="More about me" :to="{ name: RouteName.ABOUT }" />
       </section>
       <!-- <div class="grid-r spacing-tb">
         <div
@@ -53,7 +53,6 @@ if (error.value) {
           :title="data.spotlight.title"
           :sub-header="data.spotlight.subHeader"
           :link-href="data.spotlight.slug"
-          :image="data.spotlight.image"
         />
       </section>
       <section class="grid-r">

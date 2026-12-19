@@ -9,7 +9,7 @@ defineProps<{
   title: SpotlightData['title'];
   subHeader: SpotlightData['subHeader'];
   linkHref: SpotlightData['slug'];
-  image: SpotlightData['image'];
+  image?: SpotlightData['image'];
 }>();
 </script>
 <template>
@@ -18,8 +18,9 @@ defineProps<{
       v-if="image"
       :to="{ name: RouteName.PROJECT, params: { slug: linkHref } }"
     >
-      <UiImage :image="image" class="spotlight__image" />
+      <UiImage :image="image" class="spotlight__image-container" />
     </NuxtLink>
+    <ui-placeholder class="spotlight__image-container" v-else />
     <div class="grid-r">
       <div class="grid-c-12 grid-c-sm-2">
         <h4>({{ title }})</h4>
@@ -43,7 +44,7 @@ defineProps<{
     max-width: 280px;
     margin-top: 0;
   }
-  &__image {
+  &__image-container {
     margin-bottom: clamp(2px, 1vw, 10px);
   }
   &__link {

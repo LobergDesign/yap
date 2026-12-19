@@ -10,34 +10,36 @@ const emit = defineEmits<{
 
 <template>
   <div class="widget">
-    <div class="widget__header justify-between">
-      <h4 v-if="title">{{ title }}</h4>
-      <button type="button" @click="emit('close')">
-        <nuxt-icon name="close" />
-      </button>
-    </div>
     <div class="widget__body">
       <slot />
     </div>
+    <button type="button" @click="emit('close')">
+      <nuxt-icon name="close" />
+    </button>
   </div>
 </template>
 
 <style lang="scss" scoped>
+$svg-size: 10px;
 .widget {
   position: fixed;
-  bottom: 1rem;
+  top: 1rem;
   right: 1rem;
   overflow: hidden;
-  padding: 6px 12px;
-  width: 160px;
+  padding: 6px 5rem 6px 12px;
   box-shadow: 0px 0px 10px 8px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(5px);
-  border-radius: 12px;
-  &__header button {
+  border-radius: 6px;
+  display: flex;
+  button {
     position: absolute;
     top: 2px;
     right: 2px;
     padding: 0.5rem;
+    ::v-deep(.nuxt-icon svg) {
+      width: $svg-size;
+      height: $svg-size;
+    }
   }
   &__body {
     p {

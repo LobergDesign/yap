@@ -15,7 +15,6 @@ const { size = 'small' } = defineProps<{ size?: 'small' | 'large' }>();
   position: relative;
   font-variation-settings: 'wght' 600;
   white-space: nowrap;
-
   &--small {
     font-size: 14px;
   }

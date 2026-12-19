@@ -11,8 +11,8 @@ type ThemePalette = { label: string } & Record<ThemeMode, ThemeColors>;
 export const themePalettes = {
   default: {
     label: 'Default',
-    light: { primary: '#eaeaea', secondary: '#121212', accent: '#5b724f' },
-    dark: { primary: '#121212', secondary: '#eaeaea', accent: '#5b724f' },
+    light: { primary: '#e4f1de', secondary: '#141412', accent: '#5b724f' },
+    dark: { primary: '#141412', secondary: '#e4f1de', accent: '#5b724f' },
   },
   'theme-1': {
     label: 'Theme 1',
@@ -21,13 +21,13 @@ export const themePalettes = {
   },
   'theme-2': {
     label: 'Theme 2',
-    light: { primary: '#c9d6e2', secondary: '#064e3b', accent: '#064e3b' },
-    dark: { primary: '#064e3b', secondary: '#c9d6e2', accent: '#c9d6e2' },
+    light: { primary: '#bddcd3', secondary: '#064e3b', accent: '#b4d1c8' },
+    dark: { primary: '#064e3b', secondary: '#bddcd3', accent: '#b4d1c8' },
   },
   'theme-3': {
     label: 'Theme 3',
-    light: { primary: '#fff7ed', secondary: '#7c2d12', accent: '#f97316' },
-    dark: { primary: '#7c2d12', secondary: '#fff7ed', accent: '#fb923c' },
+    light: { primary: '#dae2c6', secondary: '#08080a', accent: '#e5f6ba' },
+    dark: { primary: '#08080a', secondary: '#dae2c6', accent: '#e5f6ba' },
   },
   'theme-4': {
     label: 'Theme 4',

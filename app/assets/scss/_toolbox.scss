@@ -1,4 +1,5 @@
-$border-radius: clamp(8px, 2vw, 20px);
+$border-radius--large: clamp(8px, 2vw, 20px);
+$border-radius: clamp(10px, 2vw, 14px);
 $border-opacity: 0.2;
 
 // Values live in app/utils/themes.ts and are set at runtime, so SCSS only references the vars
@@ -35,7 +36,7 @@ $viewport-large: 1280px;
   bottom: 0;
   left: 0;
   z-index: -1;
-  border-radius: $border-radius;
+  border-radius: $border-radius--large;
   opacity: $border-opacity;
   border: 1px solid theme-color('secondary');
   transition:

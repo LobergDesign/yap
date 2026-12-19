@@ -61,7 +61,7 @@ $hovedered-position: 20px;
 .content-hover {
   position: relative;
   padding: clamp(8px, 2vw, 30px) clamp(12px, 2vw, 30px);
-  border-radius: $border-radius;
+  border-radius: $border-radius--large;
 
   @media (pointer: fine) {
     &:hover {
@@ -98,7 +98,7 @@ $hovedered-position: 20px;
     align-items: center;
     overflow: hidden;
     background: theme-color('accent');
-    border-radius: $border-radius;
+    border-radius: $border-radius--large;
     transform: scale(0.8);
     opacity: 0;
 
