@@ -21,21 +21,22 @@ const emit = defineEmits<{
 
 <style lang="scss" scoped>
 $svg-size: 10px;
+// Absolute so every widget shares one origin; widgetHandler offsets them with GSAP to stack
 .widget {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
+  position: absolute;
+  top: 0;
+  right: 0;
   overflow: hidden;
-  padding: 6px 5rem 6px 12px;
+  padding: 6px 3rem 6px 6px;
   box-shadow: 0px 0px 10px 8px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(5px);
   border-radius: 6px;
   display: flex;
   button {
     position: absolute;
-    top: 2px;
-    right: 2px;
-    padding: 0.5rem;
+    top: 0;
+    right: 0;
+    padding: 0.6rem;
     ::v-deep(.nuxt-icon svg) {
       width: $svg-size;
       height: $svg-size;

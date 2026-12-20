@@ -65,10 +65,14 @@ if (error.value) {
       </section>
     </div>
     <ClientOnly>
-      <LazyWidgetHandler
-        v-if="data.project?.slug"
-        :project-slug="data.project?.slug"
-      />
+      <NuxtErrorBoundary>
+        <LazyWidgetHandler
+          v-if="data.project?.slug"
+          :project-slug="data.project?.slug"
+        />
+        <!-- Widgets are optional, so a broken one disappears instead of showing an error -->
+        <template #error />
+      </NuxtErrorBoundary>
     </ClientOnly>
   </main>
 </template>

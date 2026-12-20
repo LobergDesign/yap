@@ -31,8 +31,8 @@ export const themePalettes = {
   },
   'theme-4': {
     label: 'Theme 4',
-    light: { primary: '#f5f5f5', secondary: '#0a0a0a', accent: '#737373' },
-    dark: { primary: '#0a0a0a', secondary: '#f5f5f5', accent: '#a3a3a3' },
+    light: { primary: '#C9D6E2', secondary: '#121212', accent: '#F0A486' },
+    dark: { primary: '#121212', secondary: '#C9D6E2', accent: '#F0A486' },
   },
 } satisfies Record<string, ThemePalette>;
 

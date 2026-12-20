@@ -41,11 +41,14 @@ onUnmounted(() => {
 </template>
 
 <style lang="scss" scoped>
-$size: clamp(4rem, 4vw, 5rem);
+$size: clamp(3.2rem, 3vw, 3.8rem);
 .city-info {
   display: flex;
+  gap: 1rem;
   &__time {
-    margin-left: 2rem;
+    h4 {
+      font-size: 10px;
+    }
 
     time {
       font-size: 10px;

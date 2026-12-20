@@ -59,13 +59,22 @@ const remove = (e: MouseEvent) => {
 </script>
 
 <template>
-  <div ref="root">
+  <div ref="root" class="widget-stack grid-w">
     <WidgetCityInfo class="widget-box" @click="remove" />
     <!-- <WidgetWeather class="widget-box" @click="remove" /> -->
   </div>
 </template>
 <style lang="scss" scoped>
+// Shares the header's grid width so the stack lines up under the nav's right edge
+.widget-stack {
+  position: fixed;
+  top: clamp(40px, 4vw, 56px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
 .widget-box {
+  pointer-events: auto;
   opacity: 0;
   transform: translateY(-120px);
   will-change: transform, opacity;

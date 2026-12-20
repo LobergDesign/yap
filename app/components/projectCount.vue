@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-const { data } = useLazyFetch('/api/project-count');
+// The header is on every page, so a slow CMS must not hold up server rendering
+const { data } = useLazyFetch('/api/project-count', { server: false });
 </script>
 <template>
-  <span> ({{ data ?? 0 }}) </span>
+  <span v-if="data != null"> ({{ data }}) </span>
 </template>

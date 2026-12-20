@@ -1,3 +1,6 @@
+import { defineHandler } from 'nuxt/server';
+import { $fetch } from 'ofetch';
+
 interface OpenMeteoCurrent {
   current: {
     temperature_2m: number;
@@ -8,7 +11,7 @@ interface OpenMeteoCurrent {
 
 const COPENHAGEN = { latitude: 55.676098, longitude: 12.568337 };
 
-export default defineEventHandler(async () => {
+export default defineHandler(async () => {
   const { current } = await $fetch<OpenMeteoCurrent>(
     'https://api.open-meteo.com/v1/forecast',
     {

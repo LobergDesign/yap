@@ -1,6 +1,7 @@
+import { createError, defineHandler } from 'nuxt/server';
 import { GetFrontpageDocument } from '#shared/types/generated/graphql';
 
-export default defineEventHandler(async () => {
+export default defineHandler(async () => {
   const { frontpage } = await hygraphQuery(GetFrontpageDocument, {
     id: CONTENT_IDS.FRONTPAGE,
   });

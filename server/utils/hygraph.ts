@@ -1,3 +1,5 @@
+import { createError, useRuntimeConfig } from 'nuxt/server';
+import { $fetch } from 'ofetch';
 import type { GraphQLFormattedError } from 'graphql';
 import type { TypedDocumentString } from '#shared/types/generated/graphql';
 

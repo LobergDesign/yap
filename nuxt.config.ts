@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  compatibilityDate: '2026-09-11',
+  compatibilityDate: '2026-12-20',
   devtools: { enabled: true },
   runtimeConfig: {
     // Empty on purpose: values set here are written into the server build. Set NUXT_GRAPHQL_HOST / NUXT_GRAPHQL_TOKEN instead.
@@ -8,9 +8,8 @@ export default defineNuxtConfig({
   },
   nitro: {
     preset: process.env.NITRO_PRESET ?? 'vercel',
-    future: {
-      nativeSWR: true,
-    },
+    // jsdom (via isomorphic-dompurify) loads files next to itself at runtime, so it breaks when bundled
+    traceDeps: ['isomorphic-dompurify', 'jsdom*'],
   },
   sourcemap: {
     client: true,
@@ -35,10 +34,7 @@ export default defineNuxtConfig({
   // },
 
   experimental: {
-    payloadExtraction: 'client',
     prefetchPreloadTags: true,
-    watcher: 'builder',
-    typedPages: true,
   },
   vite: {
     css: {
