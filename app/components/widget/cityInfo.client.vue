@@ -24,37 +24,21 @@ onUnmounted(() => {
         />
         <p v-else-if="status === 'pending'">Getting weather report...</p>
       </div>
-      <div class="city-info__time">
-        <h4>Copenhagen</h4>
-        <NuxtTime
-          :datetime="setNowTime"
-          locale="da-DK"
-          time-zone="Europe/Copenhagen"
-          time-zone-name="short"
-          hour="2-digit"
-          minute="2-digit"
-          second="2-digit"
-        />
-      </div>
+
+      <h4>Copenhagen</h4>
     </div>
   </Widget>
 </template>
 
 <style lang="scss" scoped>
-$size: clamp(3.2rem, 3vw, 3.8rem);
+$size: 2.5rem;
 .city-info {
   display: flex;
   gap: 1rem;
-  &__time {
-    h4 {
-      font-size: 10px;
-    }
 
-    time {
-      font-size: 10px;
-      opacity: 0.6;
-      margin-bottom: 5px;
-    }
+  h4 {
+    font-size: 9px;
+    opacity: 0.6;
   }
 
   ::v-deep(.city-info__weather) svg {

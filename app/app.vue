@@ -16,6 +16,7 @@ useHead(() => ({
   <div>
     <NuxtLayout>
       <LayoutAppHeader />
+      <LayoutAppBackdrop />
       <NuxtPage />
       <SettingsWidget />
       <LayoutAppFooter />

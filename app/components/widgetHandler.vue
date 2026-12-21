@@ -65,10 +65,9 @@ const remove = (e: MouseEvent) => {
   </div>
 </template>
 <style lang="scss" scoped>
-// Shares the header's grid width so the stack lines up under the nav's right edge
 .widget-stack {
   position: fixed;
-  top: clamp(40px, 4vw, 56px);
+  top: 10px;
   left: 0;
   right: 0;
   pointer-events: none;

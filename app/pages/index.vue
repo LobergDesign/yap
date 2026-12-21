@@ -30,7 +30,7 @@ if (error.value) {
         <Orb4 /> -->
         <!-- Connecting -->
         <!-- <UiLink text="More about me" :href="RouteName.FRONTPAGE" /> -->
-        <ui-link-new text="More about me" :to="{ name: RouteName.ABOUT }" />
+        <!-- <ui-link-new text="More about me" :to="{ name: RouteName.ABOUT }" /> -->
       </section>
       <!-- <div class="grid-r spacing-tb">
         <div

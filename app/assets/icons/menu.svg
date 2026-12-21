@@ -1,0 +1,21 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <defs>
+    <path id="menu-burger-top" d="M4 6 L20 6"></path>
+    <path id="menu-burger-middle" d="M4 12 L20 12"></path>
+    <path id="menu-burger-bottom" d="M4 18 L20 18"></path>
+    <path id="menu-close-a" d="M6.34 6.34 L17.66 17.66"></path>
+    <path id="menu-close-middle" d="M12 12 L12 12"></path>
+    <path id="menu-close-b" d="M6.34 17.66 L17.66 6.34"></path>
+  </defs>
+  <path id="menu-top" d="M4 9 L20 9"></path>
+  <path id="menu-middle" d="M12 12 L12 12" opacity="0"></path>
+  <path id="menu-bottom" d="M4 15 L20 15"></path>
+</svg>

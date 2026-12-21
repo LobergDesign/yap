@@ -16,7 +16,7 @@ const { size = 'small' } = defineProps<{ size?: 'small' | 'large' }>();
   font-variation-settings: 'wght' 600;
   white-space: nowrap;
   &--small {
-    font-size: 14px;
+    font-size: 12px;
   }
 
   &--large {
@@ -26,7 +26,7 @@ const { size = 'small' } = defineProps<{ size?: 'small' | 'large' }>();
   &__paren {
     font-size: 0.804em;
     letter-spacing: -0.048em;
-    font-variation-settings: 'wght' 500;
+    font-variation-settings: 'wght' 600;
   }
 
   &__copy {

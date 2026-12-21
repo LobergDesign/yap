@@ -206,7 +206,8 @@ onMounted(() => {
   if (!container) return;
 
   const renderer = new Renderer({
-    dpr: Math.min(window.devicePixelRatio, 2),
+    // dpr: Math.min(window.devicePixelRatio, 2)
+    dpr: 1,
     antialias: false,
     depth: false,
   });

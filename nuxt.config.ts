@@ -52,6 +52,7 @@ export default defineNuxtConfig({
         '@vue/devtools-kit',
         'isomorphic-dompurify',
         'gsap',
+        'gsap/MorphSVGPlugin',
         'gsap/ScrollTrigger',
         'gsap/SplitText',
       ],
