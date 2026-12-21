@@ -8,8 +8,6 @@ export default defineNuxtConfig({
   },
   nitro: {
     preset: process.env.NITRO_PRESET ?? 'vercel',
-    // jsdom (via isomorphic-dompurify) loads files next to itself at runtime, so it breaks when bundled
-    traceDeps: ['isomorphic-dompurify', 'jsdom*'],
   },
   sourcemap: {
     client: true,

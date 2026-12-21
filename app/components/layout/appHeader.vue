@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 const setNowTime = ref(Date.now());
 let timeInterval: NodeJS.Timeout | null = null;
+const nav = useTemplateRef('nav');
 
 onMounted(() => {
   timeInterval = setInterval(() => {
@@ -31,6 +32,14 @@ watch(isActive, (active) => {
   const tl = getMenuTimeline();
   if (active) tl.play();
   else tl.reverse();
+
+  gsap.to(nav.value, {
+    height: active ? 'auto' : 0,
+    autoAlpha: active ? 1 : 0,
+    duration,
+    ease,
+    overwrite: true,
+  });
 });
 
 onUnmounted(() => {
@@ -40,7 +49,7 @@ onUnmounted(() => {
 </script>
 <template>
   <header class="header">
-    <div class="place-c-c">
+    <div class="place-c-c header__wrap">
       <div>
         <NuxtLink :to="{ name: RouteName.FRONTPAGE }">
           <Logo />
@@ -63,12 +72,14 @@ onUnmounted(() => {
         </button>
       </div>
     </div>
-
-    <!-- <nav>
-      <ul class="header__nav">
+    <nav class="header__nav" ref="nav">
+      <ul>
         <li>
-          <NuxtLink :to="{ name: RouteName.PROJECTS }" class="header__nav-item"
-            >Projects<sup><LazyProjectCount /></sup
+          <NuxtLink
+            :to="{ name: RouteName.PROJECTS }"
+            class="header__nav-item justify-between"
+            >Projects<span class="header__nav-item-count"
+              ><LazyProjectCount /></span
           ></NuxtLink>
         </li>
         <li>
@@ -82,26 +93,21 @@ onUnmounted(() => {
           >
         </li>
       </ul>
-    </nav> -->
+    </nav>
   </header>
 </template>
 
 <style lang="scss" scoped>
 .header {
   position: fixed;
-  height: 31px;
   top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 0 10px;
   z-index: 20;
-
-  &__nav {
-    display: flex;
-    gap: clamp(1.6rem, 2.4vw, 3.6rem);
+  min-height: 31px;
+  &__wrap {
+    margin-top: 6px;
   }
   &::before {
     content: '';
@@ -125,22 +131,30 @@ onUnmounted(() => {
     display: inline-block;
     vertical-align: middle;
   }
-}
-
-.header {
-  a {
-    color: theme-color('secondary');
+  &__nav {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    ul {
+      padding: 10px 0;
+    }
+    li {
+      padding: 5px 0;
+    }
   }
   &__nav-item {
+    color: theme-color('secondary');
     font-variation-settings: 'wght' 600;
     transition: font-variation-settings $transition--fast;
-    sup {
-      color: theme-color('accent');
-      font-size: 0.7em;
-    }
+
     &:hover {
       font-variation-settings: 'wght' 900;
     }
+  }
+  &__nav-item-count {
+    color: theme-color('accent');
+    margin-right: 8px;
   }
 }
 </style>

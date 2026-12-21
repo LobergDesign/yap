@@ -13,7 +13,7 @@ watch(isActive, (active) => {
 });
 </script>
 <template>
-  <div ref="backdrop" class="backdrop"></div>
+  <div ref="backdrop" class="backdrop" @click="isActive = false"></div>
 </template>
 
 <style lang="scss" scoped>
