@@ -41,7 +41,7 @@
     "@nuxt/eslint": "1.17.0",
     "@types/node": "26.6.11",
     "eslint": "10.17.0",
-    "eslint-plugin-baseline-js": "0.7.7",
+    "eslint-plugin-baseline-js": "0.7.8",
     "golar": "0.1.11",
     "graphql": "17.1.0",
     "knip": "6.53.0",
