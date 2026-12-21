@@ -30,7 +30,7 @@
         "@nuxt/eslint": "1.17.0",
         "@types/node": "26.6.11",
         "eslint": "10.17.0",
-        "eslint-plugin-baseline-js": "0.7.7",
+        "eslint-plugin-baseline-js": "0.7.8",
         "golar": "0.1.11",
         "graphql": "17.1.0",
         "knip": "6.53.0",
@@ -842,7 +842,7 @@
 
     "eslint-merge-processors": ["eslint-merge-processors@2.0.0", "", { "peerDependencies": { "eslint": "*" } }, "sha512-sUuhSf3IrJdGooquEUB5TNpGNpBoQccbnaLHsb1XkBLUPPqCNivCpY05ZcpCOiV9uHwO2yxXEWVczVclzMxYlA=="],
 
-    "eslint-plugin-baseline-js": ["eslint-plugin-baseline-js@0.7.7", "", { "dependencies": { "eslint-plugin-es-x": "^9.7.0" }, "peerDependencies": { "eslint": ">=9.29.0 <11" } }, "sha512-BACS9mwBXmtZaGzVeIlfKxjAw0KlJkZ9fBH3YYp6jKE6ZUMNkzrIwixuWnYtPEfDsD8EswCaK9FQLXKIMUuwgQ=="],
+    "eslint-plugin-baseline-js": ["eslint-plugin-baseline-js@0.7.8", "", { "dependencies": { "eslint-plugin-es-x": "^9.7.0" }, "peerDependencies": { "eslint": ">=9.29.0 <11" } }, "sha512-UeFpza+p36tk41/+AF3vGGc9HqjjyVgqJFupqkHuZdphK/vOqAmsL00HK9Ux5wH8nlbGgrF8J6BmoRodPsuG7A=="],
 
     "eslint-plugin-es-x": ["eslint-plugin-es-x@9.7.0", "", { "dependencies": { "@eslint-community/eslint-utils": "^4.1.2", "@eslint-community/regexpp": "^4.12.1", "eslint-type-tracer": "^0.5.1" }, "peerDependencies": { "eslint": ">=9.29.0" } }, "sha512-BT0pUw0toxtrHulYycGiUTL++qC11opyPYMuGUR7AgmuQ/N1YN1xLupF8rGxlaGqEqkqeedJuacCxxAcYgGkvg=="],
 
